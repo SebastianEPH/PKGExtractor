@@ -1,0 +1,14 @@
+[package]
+name = "pkg-engine"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+orbis-pfs = "0.1.0"
+orbis-pkg = "0.1.0"
+orbis-pkg-util = { version = "0.1.0", default-features = false }
+rayon = "1.10"
+serde_json = "1"
+base64 = "0.22"
