@@ -76,17 +76,10 @@ final class Model: ObservableObject {
         if panel.runModal() == .OK, let url = panel.url { open(url) }
     }
 
-    func chooseDestinationAndExtract() {
+    /// Extrae en la misma carpeta donde está el PKG.
+    func extract() {
         guard let source, let info else { return }
-        let panel = NSOpenPanel()
-        panel.canChooseFiles = false
-        panel.canChooseDirectories = true
-        panel.canCreateDirectories = true
-        panel.directoryURL = source.deletingLastPathComponent()
-        panel.prompt = "Extraer aquí"
-        panel.message = "Se creará una carpeta nueva dentro de la que elijas"
-        guard panel.runModal() == .OK, let parent = panel.url else { return }
-        extract(source, info, into: parent)
+        extract(source, info, into: source.deletingLastPathComponent())
     }
 
     func cancel() {

@@ -144,7 +144,8 @@ struct ContentView: View {
             HStack {
                 Button("Abrir otro…") { model.choosePkg() }
                 Spacer()
-                Button("Extraer…") { model.chooseDestinationAndExtract() }
+                Text("Se extrae junto al .pkg").font(.callout).foregroundStyle(.secondary)
+                Button("Extraer") { model.extract() }
                     .buttonStyle(.borderedProminent)
                     .disabled(info.warning != nil)
             }

@@ -6,9 +6,9 @@ App para Mac que abre archivos `.pkg` de PS4, muestra lo que contienen y los ext
 
 1. Arrastra un `.pkg` a la ventana (o pulsa **Elegir archivo…**).
 2. Revisa la carátula, el título, la versión y el árbol de archivos.
-3. Pulsa **Extraer…** y elige dónde guardarlo.
+3. Pulsa **Extraer**.
 
-Se crea una carpeta nueva con el ID y el título. El `.pkg` original no se modifica, y si cancelas no quedan archivos a medias.
+Se crea una carpeta nueva con el ID y el título en el mismo lugar donde está el `.pkg`. El `.pkg` original no se modifica, y si cancelas no quedan archivos a medias.
 
 ## Instalación
 
