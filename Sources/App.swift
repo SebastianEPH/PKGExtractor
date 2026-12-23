@@ -137,7 +137,7 @@ struct ContentView: View {
                 Label("Extraído", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
                 Spacer()
                 Button("Abrir otro…") { model.choosePkg() }
-                Button("Mostrar en Finder") { NSWorkspace.shared.activateFileViewerSelecting([url]) }
+                Button("Mostrar en \(FileViewer.name)") { FileViewer.show(url) }
                     .buttonStyle(.borderedProminent)
             }
         default:
