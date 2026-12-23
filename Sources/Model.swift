@@ -94,27 +94,28 @@ final class Model: ObservableObject {
             error = "No hay espacio: se necesitan \(bytes(info.totalSize)) y quedan \(bytes(free))."
             return
         }
-        // Se extrae en una carpeta temporal propia: si falla o se cancela, no quedan restos a medias.
-        let partial = parent.appendingPathComponent(".pkgextractor-\(UUID().uuidString)")
-        let (process, pipe) = Engine.process(["extract", source.path, partial.path])
+        let target = freeName(in: parent, for: info)
+        do {
+            try fm.createDirectory(at: target, withIntermediateDirectories: false)
+        } catch {
+            self.error = error.localizedDescription
+            return
+        }
+        let (process, pipe) = Engine.process(["extract", source.path, target.path])
         self.process = process
         cancelled = false
         phase = .extracting(done: 0, total: info.totalSize)
         Task {
             do {
-                try fm.createDirectory(at: partial, withIntermediateDirectories: false)
                 try await Engine.extract(process, pipe) { done, total in
                     Task { @MainActor in
                         if self.isExtracting { self.phase = .extracting(done: done, total: total) }
                     }
                 }
-                let target = freeName(in: parent, for: info)
-                try fm.moveItem(at: partial, to: target)
                 phase = .finished(target)
             } catch {
-                try? await Task.detached {
-                    if fm.fileExists(atPath: partial.path) { try fm.removeItem(at: partial) }
-                }.value
+                // La carpeta la acaba de crear la app: si falla o se cancela, se quita.
+                try? await Task.detached { try fm.removeItem(at: target) }.value
                 if !cancelled { self.error = error.localizedDescription }
                 phase = .ready
             }
